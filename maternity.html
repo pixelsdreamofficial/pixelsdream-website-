@@ -495,7 +495,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
     <span class="rb">The full story</span>
     <div class="ph n3"><img src="img/maternity/backlit-single.jpg" alt="Backlit maternity silhouette" loading="lazy"><img src="img/maternity/texture-1-2.jpg" alt="Artistic Texture maternity style" loading="lazy"><img src="img/maternity/outdoor-1-1.jpg" alt="Outdoor maternity style" loading="lazy"><span>Any 3 styles</span></div>
     <div class="bd"><h3>Premium</h3><div class="pr"><s>₹26,000</s><b>₹19,999</b><span>three styles</span></div><span class="worth">Album + makeup worth ₹8,000 included</span>
-     <ul><li class="hl">12×24 album worth ₹5,000, included<small>up to 15 sheets</small></li><li class="hl">Hair &amp; makeup worth ₹3,000, included</li><li>30 edited images</li><li>2 backlit shots, free</li><li>90–120 minute shoot</li><li>3 gowns</li><li>All RAW photos</li></ul>
+     <ul><li class="hl">12×24 album worth ₹5,000, included<small>up to 12 sheets</small></li><li class="hl">Hair &amp; makeup worth ₹3,000, included</li><li>30 edited images</li><li>2 backlit shots, free</li><li>90–120 minute shoot</li><li>3 gowns</li><li>All RAW photos</li></ul>
      <a class="pbtn" href="#packages" data-pkg="3">Choose Premium</a></div>
    </article>
   </div>
@@ -742,7 +742,7 @@ function render(){
  if(P){lines.push([`${P.n} package · ${nS} ${nS>1?"styles":"style"} (${regs.join(", ")})`,P.p]);total+=P.p;
   lines.push([`${P.img} edited images, 2 backlit shots, all RAW photos`,"inc"]);lines.push([`${P.t} · ${P.g}`,"inc"]);
   if(nS>=2)lines.push(["Hair & makeup (worth ₹3,000)","inc"]);
-  if(nS>=3)lines.push(["12×24 album, up to 15 sheets (worth ₹5,000)","inc"]);}
+  if(nS>=3)lines.push(["12×24 album, up to 12 sheets (worth ₹5,000)","inc"]);}
  if(cart.styles.has("ai")){lines.push(["Signature Concept AI Artwork (5 images)",5000]);total+=5000}
  EXTRAS.forEach(x=>{const q=cart.extras[x.id];if(!q)return;if(x.id==="makeup"&&nS>=2)return;
   lines.push([x.qty?`${x.name} × ${q}`:x.name,x.p*q]);total+=x.p*q});
