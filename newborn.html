@@ -410,7 +410,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   </div>
   <div class="notes">
     <p><b>Home service</b> is available for ₹2,000 extra.</p>
-    <p><b>Studio only:</b> the bean bag pose and some setups, such as the swings and sky themes, are available only at our studio.</p>
+    <p><b>Studio only:</b> some setups, such as the swings and sky themes, are available only at our studio.</p>
   </div>
 </section>
 
@@ -473,8 +473,8 @@ const STUDIO=["../maternity/studio-1","../maternity/studio-2","../maternity/stud
 const PACKS=[
  {t:"Basic",n:"2 Setups + Family",p:"6,999",l:["2 themes / setups","15 edited photos","All raw images","Props included","Family shoot at boho setup (5 poses)"],m:[["Duration","Up to 1 hour"],["Edited","15 photos"]]},
  {t:"Standard",n:"Basic + Theme + Frame",p:"9,999",l:["3 themes","Up to 20 edited images","All raw data","Family shoot (up to 10 poses) with boho setup & solid backdrop","2 backlit shots","12×15 photo frame"],m:[["Edited","Up to 20"],["Frame","12×15"]]},
- {t:"Premium",n:"Frame + Album",p:"14,999",l:["4 themes","1 bean bag pose (studio)","Baby macro shots","Family shoot (up to 10 poses) with boho setup & solid backdrop","2 backlit shots","Up to 25 edited images","All raw data","12×15 photo frame","12×12 album"],m:[["Edited","Up to 25"],["Frame","12×15 + 12×12 album"]]},
- {t:"Elite",n:"Premium + Candid Video",p:"24,999",sig:1,l:["5 themes","1 bean bag pose (studio)","Baby macro shots","Candid video","Family shoot (up to 10 poses)","Mom makeover & hairstyle","One couture gown for mom","Up to 25 edited images","All raw data","Large 12×24 photo frame","12×12 premium album"],m:[["Edited","Up to 25"],["Frame","12×24 + premium album"]]},
+ {t:"Premium",n:"Frame + Album",p:"14,999",l:["4 setups, including baby macro shots as a theme","Theme customization","Family shoot (up to 10 poses) with boho setup & solid backdrop","2 backlit shots","Up to 25 edited images","All raw data","12×15 photo frame","12×12 album"],m:[["Edited","Up to 25"],["Frame","12×15 + 12×12 album"]]},
+ {t:"Elite",n:"Premium + Candid Video",p:"24,999",sig:1,l:["5 themes, including baby macro shots as a theme","Candid video","Family shoot (up to 10 poses)","Mom makeover & hairstyle","One couture gown for mom","Up to 25 edited images","All raw data","Large 12×24 photo frame","12×12 premium album"],m:[["Edited","Up to 25"],["Frame","12×24 + premium album"]]},
 ];
 const all=[];
 const shot=(id,label,k=0,n=0)=>{const i=all.push({id,label,k,n})-1;return `<button class="shot" type="button" data-i="${i}" aria-label="View ${label} photo"><img src="${IMG}${id}.jpg" alt="${label} newborn portrait" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span>${k===7&&n>8?`<span class="more">+${n-8}<small>more photos</small></span>`:""}</button>`};
