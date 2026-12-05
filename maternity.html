@@ -248,8 +248,10 @@ details[open] summary::after{transform:rotate(45deg)}
 .gowns header{display:grid;gap:8px;margin-bottom:22px}
 .gowns h2{font-size:clamp(34px,8vw,60px);line-height:1}
 .gowns header p{color:var(--muted);max-width:60ch}
-.gown-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 12px}
-@media(min-width:760px){.gown-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:26px 18px}}
+.gown-grid{display:grid;grid-template-columns:1fr;gap:28px;max-width:440px;margin-inline:auto}
+@media(min-width:560px){.gown-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 20px;max-width:none}}
+@media(min-width:960px){.gown-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 26px}}
+.gown figcaption b{font-size:24px}
 .gown{margin:0;display:grid;gap:8px;min-width:0}
 .gown .shot{width:100%;aspect-ratio:3/4}
 .gown figcaption{display:grid;gap:1px}
