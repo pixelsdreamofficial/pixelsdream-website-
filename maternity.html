@@ -205,9 +205,17 @@ p{margin:0}
 .quote b{color:#F6ECEF;font-weight:600;font-size:15px}
 .quote .qnum{color:#c8a46b;font-family:var(--mono);white-space:nowrap}
 .form .qbtn{background:transparent;color:#F6ECEF;border:1px solid rgba(255,255,255,.35);font-size:15px;padding:12px;justify-content:center}
-.addstyle{margin-top:6px;justify-self:start;font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-.addstyle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.addstyle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.addstyle{position:relative;overflow:hidden;margin-top:8px;justify-self:start;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.02em;padding:11px 22px 12px;border-radius:999px;border:0;cursor:pointer;color:#2b1524;background:linear-gradient(180deg,#f6dda4 0%,#e2b15b 55%,#c48f3a 100%);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(120,72,20,.35) inset,0 4px 0 #9a6b25,0 10px 18px -6px rgba(43,21,36,.45);transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease}
+.addstyle:after{content:"";position:absolute;top:-60%;left:-40%;width:30%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(20deg);animation:addshine 3.2s ease-in-out infinite}
+.addstyle:before{content:"✦";position:absolute;right:9px;top:3px;font-size:9px;color:#fff;opacity:.9;animation:addspark 1.8s ease-in-out infinite}
+.addstyle:hover{transform:translateY(-1px);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(120,72,20,.35) inset,0 5px 0 #9a6b25,0 14px 22px -6px rgba(43,21,36,.5)}
+.addstyle:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 0 #9a6b25,0 4px 8px -4px rgba(43,21,36,.4)}
+.addstyle[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,#5a2b4c 0%,#3b1b31 60%,#2b1524 100%);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 0 #170a12,0 10px 18px -6px rgba(43,21,36,.5)}
+.addstyle[aria-pressed="true"]:before{color:#e9cf9b}
+.addstyle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes addshine{0%,60%{left:-40%}100%{left:130%}}
+@keyframes addspark{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.addstyle:after,.addstyle:before{animation:none}}
 .incl{font-size:13px;color:var(--muted)}
 .sbar .tot{display:grid;align-content:center;line-height:1.15;font-size:12px;color:var(--muted);min-width:84px}
 .sbar .tot b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -514,7 +522,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   </div>
   <ol class="steps">
    <li><div><b>Pick your package</b><span>Basic, Standard or Premium.</span></div></li>
-   <li><div><b>Choose your styles (themes) and gowns</b><span>Scroll through every style (theme) with real photos from our shoots. Tap "Add to catalog" on the ones you want, and "Select" on the gowns you like.</span></div></li>
+   <li><div><b>Choose your styles (themes) and gowns</b><span>Scroll through every style (theme) with real photos from our shoots. Tap "Add to cart" on the ones you want, and "Select" on the gowns you like.</span></div></li>
    <li><div><b>Add extras if you need them</b><span>Frame, reel or AI Artwork. Your total updates as you go.</span></div></li>
    <li><div><b>Pick a date and time, then tap "Checkout on WhatsApp"</b><span>Your selection comes to us on WhatsApp. Nothing is charged on the website.</span></div></li>
    <li><div><b>Pay ₹2,000 advance to confirm your date</b><span>We'll reply on WhatsApp or call you to confirm your slot and share how to pay the ₹2,000 advance. Your date is booked once the advance is paid; it's adjusted in your total.</span></div></li>
@@ -713,7 +721,7 @@ const all=[];
 const shot=(id,label,gown,k=0,n=0)=>{const i=all.push({id,label,gown,k,n})-1;return `<button class="shot" type="button" data-i="${i}" aria-label="View ${label} photo"><img src="${IMG}${id}.jpg" alt="${label} maternity portrait" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span></button>`};
 document.getElementById("styles").innerHTML=STYLES.map((s,k)=>`
 <section class="style" id="${s.id}">
- <div class="wrap"><header><div class="n">${s.tag} · ${s.img.length} photos</div><h2>${s.name}</h2><p>${s.d}</p>${s.id==="backlit"?`<span class="incl">2 backlit shots are free in every package</span>`:`<button class="addstyle" type="button" data-style="${s.id}" aria-pressed="false">${s.id==="ai"?`+ Add AI Artwork · ${inr(sp(s))}`:"+ Add to catalog"}</button><span class="incl">${s.id==="ai"?"Add-on to your package · 5 artworks":"Counts as 1 of your package styles"}</span>`}</header></div>
+ <div class="wrap"><header><div class="n">${s.tag} · ${s.img.length} photos</div><h2>${s.name}</h2><p>${s.d}</p>${s.id==="backlit"?`<span class="incl">2 backlit shots are free in every package</span>`:`<button class="addstyle" type="button" data-style="${s.id}" aria-pressed="false">${s.id==="ai"?`+ Add AI Artwork · ${inr(sp(s))}`:"+ Add to cart"}</button><span class="incl">${s.id==="ai"?"Add-on to your package · 5 artworks":"Counts as 1 of your package styles"}</span>`}</header></div>
  <div class="strip">${s.img.map((id,k)=>shot(id,s.name,0,k,s.img.length)).join("")}</div>
  <div class="swipe">Swipe · tap to enlarge</div>
  ${s.extra?`<div class="wrap"><div class="extra">${s.extra}</div></div>`:""}
@@ -750,7 +758,7 @@ function render(){
  document.getElementById("perkNext").textContent=nxt;document.getElementById("perkNext").hidden=false;
  document.querySelectorAll("[data-perk]").forEach(el=>el.classList.toggle("on",nS===+el.dataset.perk));
  const mk=document.querySelector('[data-extra="makeup"]');if(mk){mk.querySelector(".pr").textContent=nS>=2?"Included":inr(2000);mk.classList.toggle("incd",nS>=2)}
- document.querySelectorAll("[data-style]").forEach(el=>{const on=cart.styles.has(el.dataset.style);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle")){const st=STYLES.find(x=>x.id===el.dataset.style);el.textContent=st.id==="ai"?(on?`✓ AI Artwork added · ${inr(sp(st))}`:`+ Add AI Artwork · ${inr(sp(st))}`):(on?"✓ Added to catalog":"+ Add to catalog")}});
+ document.querySelectorAll("[data-style]").forEach(el=>{const on=cart.styles.has(el.dataset.style);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle")){const st=STYLES.find(x=>x.id===el.dataset.style);el.textContent=st.id==="ai"?(on?`✓ AI Artwork added · ${inr(sp(st))}`:`+ Add AI Artwork · ${inr(sp(st))}`):(on?"✓ Added to cart":"+ Add to cart")}});
  document.querySelectorAll("[data-extra]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.extra==="makeup"&&nS>=2?true:cart.extras[el.dataset.extra]>0));
  document.getElementById("frameQty").textContent=cart.extras.frame;
  const gw=[...cart.gowns];
