@@ -510,7 +510,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   <div class="incl">
    <div class="add"><h3>Add-ons</h3><ul>
     <li>Photo frame <em>₹1,000</em></li>
-    <li>Reel video <em>₹1,500</em></li>
+    <li>Reel video <em>₹2,000</em></li>
     <li>Signature Concept AI Artwork, 5 images <em>₹5,000</em></li>
     <li>Hair &amp; makeup for Basic <em>₹2,000</em></li>
    </ul></div>
@@ -710,7 +710,7 @@ const pl=p=>p?inr(p):"Free";
 const sp=st=>st.price!=null?st.price:PRICE_STYLE, si=st=>st.imgs||10;
 const EXTRAS=[
  {id:"makeup",name:"Makeup & hairstyle",d:"For Basic. Included in Standard and Premium. Arrive 2 hours before your slot.",p:2000,ic:"✦"},
- {id:"reel",name:"Reel video",d:"A short reel from your shoot for Instagram.",p:1500,ic:"▶"},
+ {id:"reel",name:"Reel video",d:"A short reel from your shoot for Instagram.",p:2000,ic:"▶"},
  {id:"frame",name:"Photo frame",d:"Framed print of your favourite photo.",p:1000,qty:1,ic:"▢"},
 ];
 const cart={styles:new Set(),extras:{makeup:0,reel:0,frame:0},gowns:new Set()};
