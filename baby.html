@@ -207,9 +207,17 @@ p{margin:0}
 .quote b{color:#f6eef2;font-weight:600;font-size:15px}
 .quote .qnum{color:#c8a46b;font-family:var(--mono);white-space:nowrap}
 .form .qbtn{background:transparent;color:#f6eef2;border:1px solid rgba(255,255,255,.35);font-size:15px;padding:12px;justify-content:center}
-.addstyle{margin-top:6px;justify-self:start;font:inherit;font-size:14px;font-weight:600;padding:9px 16px;border-radius:999px;border:1px solid var(--accent);background:transparent;color:var(--accent);cursor:pointer}
-.addstyle[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
-.addstyle:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.addstyle{position:relative;overflow:hidden;margin-top:8px;justify-self:start;font:inherit;font-size:14.5px;font-weight:700;letter-spacing:.02em;padding:11px 22px 12px;border-radius:999px;border:0;cursor:pointer;color:#2b1524;background:linear-gradient(180deg,#f6dda4 0%,#e2b15b 55%,#c48f3a 100%);box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 -2px 0 rgba(120,72,20,.35) inset,0 4px 0 #9a6b25,0 10px 18px -6px rgba(43,21,36,.45);transform:translateY(0);transition:transform .12s ease,box-shadow .12s ease}
+.addstyle:after{content:"";position:absolute;top:-60%;left:-40%;width:30%;height:220%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.75),transparent);transform:rotate(20deg);animation:addshine 3.2s ease-in-out infinite}
+.addstyle:before{content:"✦";position:absolute;right:9px;top:3px;font-size:9px;color:#fff;opacity:.9;animation:addspark 1.8s ease-in-out infinite}
+.addstyle:hover{transform:translateY(-1px)}
+.addstyle:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(255,255,255,.6) inset,0 1px 0 #9a6b25,0 4px 8px -4px rgba(43,21,36,.4)}
+.addstyle[aria-pressed="true"]{color:#fff;background:linear-gradient(180deg,#5a2b4c 0%,#3b1b31 60%,#2b1524 100%);box-shadow:0 1px 0 rgba(255,255,255,.25) inset,0 4px 0 #170a12,0 10px 18px -6px rgba(43,21,36,.5)}
+.addstyle[aria-pressed="true"]:before{color:#e9cf9b}
+.addstyle:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@keyframes addshine{0%,60%{left:-40%}100%{left:130%}}
+@keyframes addspark{0%,100%{opacity:.2;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
+@media (prefers-reduced-motion:reduce){.addstyle:after,.addstyle:before{animation:none}}
 .incl{font-size:13px;color:var(--muted)}
 .sbar .tot{display:grid;align-content:center;line-height:1.15;font-size:12px;color:var(--muted);min-width:84px}
 .sbar .tot b{font-family:var(--display);font-weight:400;font-size:22px;color:var(--fg);font-variant-numeric:tabular-nums}
@@ -288,7 +296,7 @@ details[open] summary::after{transform:rotate(45deg)}
 .tcard .tags{display:flex;flex-wrap:wrap;gap:4px 6px}
 .tag{font-family:var(--mono);font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:2px 6px;border-radius:3px}
 .tag.c{color:var(--accent);border-color:var(--accent)}
-.tcard .addstyle{margin-top:2px;width:100%;justify-content:center;display:flex;font-size:13.5px;padding:8px 10px}
+.tcard .addstyle{margin-top:6px;width:100%;justify-content:center;display:flex;font-size:14.5px;padding:11px 10px 12px}
 .mini{padding-top:24px}
 .cakeb{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
 .cakeb button{font:inherit;font-size:13px;font-weight:600;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer}
@@ -383,11 +391,9 @@ details[open] summary::after{transform:rotate(45deg)}
 @media(max-width:759px){.ladder{grid-template-columns:repeat(2,minmax(0,1fr))}.bsteps{grid-template-columns:1fr 1fr}}
 @media(max-width:559px){
  .bincl{grid-template-columns:1fr}
- .tgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 10px}
+ .tgrid{grid-template-columns:1fr;gap:30px;max-width:440px;margin-inline:auto}
  .tcard .shot{aspect-ratio:4/5}
- .tcard .thumbs,.tcard>.d{display:none}
- .tcard h3{font-size:18px}
- .tcard .addstyle{font-size:13px;padding:8px 6px}
+ .tcard h3{font-size:24px}
  .tag{font-size:9px}
 }
 </style>
@@ -494,7 +500,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
    <li>Costume changes included with 2+ themes</li>
   </ul>
   <ol class="bsteps">
-   <li><b>Tap "+ Add theme"</b>on the themes you like below</li>
+   <li><b>Tap "+ Add to cart"</b>on the themes you like below</li>
    <li><b>Add extras</b>family shoot, cake, album or frames</li>
    <li><b>Pick date and time</b>then tap "Checkout on WhatsApp"</li>
    <li><b>Confirm with advance</b>we confirm your slot on WhatsApp</li>
@@ -540,7 +546,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   </header>
   <div class="bgroup">
     <h3>1 · Your themes <small id="themeCount">none selected</small></h3>
-    <p class="nothemes" id="noThemes">No themes added yet. Tap <b>+ Add theme</b> on any theme above.</p>
+    <p class="nothemes" id="noThemes">No themes added yet. Tap <b>+ Add to cart</b> on any theme above.</p>
     <div class="opts st" id="optStyles"></div>
   </div>
   <div class="bgroup">
@@ -630,7 +636,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   <div class="lb-top"><span class="lbl"><span id="lbt"></span></span><button class="x" id="lbx" aria-label="Close">×</button></div>
   <div class="lb-stage"><img id="lbi" alt=""><button class="nv pv" id="lbp" aria-label="Previous">‹</button><button class="nv nx" id="lbn" aria-label="Next">›</button></div>
   <div class="hint">Swipe or tap ‹ › to see more</div>
-  <div class="lb-bot"><button class="pbtn wa" id="lbAdd" type="button">Add this theme</button></div>
+  <div class="lb-bot"><button class="pbtn wa" id="lbAdd" type="button">Add to cart</button></div>
 </div>
 
 </main>
@@ -663,7 +669,7 @@ const tname=id=>THEMES.find(t=>t.id===id).name;
 // theme grid
 document.getElementById("tgrid").innerHTML=THEMES.map(t=>{const first=all.length;for(let k=0;k<t.n;k++)all.push({id:P(t,k),label:t.name,theme:t.id,k,n:t.n});
  const th=[1,2,3].filter(k=>k<t.n).map((k,j,arr)=>`<button class="shot th" type="button" data-i="${first+k}" aria-label="View ${t.name} photo ${k+1}"><img src="${P(t,k)}" alt="${t.name} baby photoshoot" loading="lazy" decoding="async">${j===arr.length-1&&t.n>4?`<span class="more sm">+${t.n-4}</span>`:""}</button>`).join("");
- return `<div class="tcard"><button class="shot" type="button" data-i="${first}" aria-label="View ${t.name} photos"><img src="${P(t,0)}" alt="${t.name} baby photoshoot" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span>${t.n>1?`<span class="cnt">${t.n} photos</span>`:""}</button>${th?`<div class="thumbs">${th}</div>`:""}<h3>${t.name}</h3><div class="tags">${t.cost?'<span class="tag c">Costume included</span>':""}</div><span class="d" style="font-size:13.5px;color:var(--muted);line-height:1.4">${t.d}</span><button class="addstyle" type="button" data-theme="${t.id}" aria-pressed="false">+ Add theme</button></div>`}).join("");
+ return `<div class="tcard"><button class="shot" type="button" data-i="${first}" aria-label="View ${t.name} photos"><img src="${P(t,0)}" alt="${t.name} baby photoshoot" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span>${t.n>1?`<span class="cnt">${t.n} photos</span>`:""}</button>${th?`<div class="thumbs">${th}</div>`:""}<h3>${t.name}</h3><div class="tags">${t.cost?'<span class="tag c">Costume included</span>':""}</div><span class="d" style="font-size:13.5px;color:var(--muted);line-height:1.4">${t.d}</span><button class="addstyle" type="button" data-theme="${t.id}" aria-pressed="false">+ Add to cart</button></div>`}).join("");
 document.querySelector('[data-set="studio"]').innerHTML=STUDIO.map((id,k)=>{const i=all.push({id,label:"Studio",k,n:STUDIO.length})-1;return `<button class="shot" type="button" data-i="${i}" aria-label="View studio photo"><img src="${id}" alt="Pixels Dream studio" loading="lazy"><span class="wm">© Pixels Dream</span></button>`}).join("");
 const FAM=["img/family/blueboho-1.jpg","img/family/blueboho-2.jpg","img/family/blueboho-3.jpg","img/family/blueboho-4.jpg","img/family/family-10.jpg","img/family/family-11.jpg","img/family/family-12.jpg"];
 document.getElementById("famStrip").innerHTML=FAM.map((id,k)=>{const i=all.push({id,label:"Mini family shoot",extra:"minifam",k,n:FAM.length})-1;return `<button class="shot" type="button" data-i="${i}" aria-label="View family photo"><img src="${id}" alt="Family photo on the boho set" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span>${k===7&&FAM.length>8?`<span class="more">+${FAM.length-8}<small>more photos</small></span>`:""}</button>`}).join("");
@@ -691,12 +697,12 @@ function render(){
  if(!cart.t.includes("cakesmash"))cart.cake="";
  if(cart.cake){lines.push([`Smash cake (${cart.cake})`,700]);total+=700}
  EXTRAS.forEach(x=>{const q=cart.e[x.id];if(q){const a=x.p*q;lines.push([x.qty?`${x.name} × ${q} (from)`:x.id==="minifam"?"Mini family shoot (boho, up to 10 edited images)":x.name,a]);total+=a}});
- document.querySelectorAll("[data-theme]").forEach(el=>{const on=cart.t.includes(el.dataset.theme);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle"))el.textContent=on?"✓ Added":"+ Add theme"});
+ document.querySelectorAll("[data-theme]").forEach(el=>{const on=cart.t.includes(el.dataset.theme);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle"))el.textContent=on?"✓ Added to cart":"+ Add to cart"});
  document.querySelectorAll("[data-extra]").forEach(el=>{el.setAttribute("aria-pressed",cart.e[el.dataset.extra]>0);if(el.classList.contains("addstyle"))el.textContent=cart.e[el.dataset.extra]?"✓ Mini family shoot added":"+ Add mini family shoot · ₹2,500"});
  document.getElementById("frameQty").textContent=cart.e.frame;
  const co=document.getElementById("cakeOpt");co.hidden=!cart.t.includes("cakesmash");co.setAttribute("aria-pressed",!!cart.cake);co.querySelectorAll("[data-cake]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.cake===cart.cake));
  document.getElementById("themeCount").textContent=n?`${n} selected · ${inr(tp)}`:"₹3,000 first · ₹2,500 each extra";
- document.getElementById("lines").innerHTML=lines.length?lines.map(([a,v])=>`<li><span>${a}</span><span>${v==null?"":inr(v)}</span></li>`).join(""):'<li class="empty">No themes yet. Tap "+ Add theme" on any theme above.</li>';
+ document.getElementById("lines").innerHTML=lines.length?lines.map(([a,v])=>`<li><span>${a}</span><span>${v==null?"":inr(v)}</span></li>`).join(""):'<li class="empty">No themes yet. Tap "+ Add to cart" on any theme above.</li>';
  document.getElementById("total").textContent=inr(total);
  document.getElementById("barTotal").textContent=inr(total);
  document.getElementById("barCount").innerHTML=(n===0?"From ₹3,000":n===1?"1 theme":`${n} themes`)+(n>=1&&n<4?`<span class="nx">+1 theme only ₹2,500</span>`:"");
@@ -731,7 +737,7 @@ document.querySelectorAll("[data-wa]").forEach(a=>{a.href=wa(a.dataset.wa);a.tar
 const lb=document.getElementById("lb"),lbi=document.getElementById("lbi"),lbt=document.getElementById("lbt"),lbAdd=document.getElementById("lbAdd");
 let cur=0;
 const show=i=>{cur=(i+all.length)%all.length;const s=all[cur];lbi.src=s.id;lbi.alt=`${s.label} photo`;lbt.textContent=`${s.label} · ${s.k+1} of ${s.n}`;
- lbAdd.hidden=!(s.theme||s.extra);if(s.theme)lbAdd.textContent=cart.t.includes(s.theme)?"✓ Theme added":"Add this theme";if(s.extra)lbAdd.textContent=cart.e[s.extra]?"✓ Family shoot added":"Add mini family shoot · ₹2,500"};
+ lbAdd.hidden=!(s.theme||s.extra);if(s.theme)lbAdd.textContent=cart.t.includes(s.theme)?"✓ Added to cart":"Add to cart";if(s.extra)lbAdd.textContent=cart.e[s.extra]?"✓ Family shoot added":"Add mini family shoot · ₹2,500"};
 lbAdd.onclick=()=>{const s=all[cur];if(s.theme&&!cart.t.includes(s.theme))toggle(s.theme);if(s.extra&&!cart.e[s.extra]){cart.e[s.extra]=1;render()}show(cur)};
 document.addEventListener("click",e=>{const b=e.target.closest(".shot");if(!b)return;show(+b.dataset.i);lb.hidden=false;document.body.style.overflow="hidden";document.getElementById("lbx").focus()});
 const close=()=>{lb.hidden=true;document.body.style.overflow=""};
