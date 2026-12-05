@@ -514,7 +514,7 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
   </div>
   <ol class="steps">
    <li><div><b>Pick your package</b><span>Basic, Standard or Premium.</span></div></li>
-   <li><div><b>Choose your styles (themes) and gowns</b><span>Scroll through every style (theme) with real photos from our shoots. Tap "Add this style" on the ones you want, and "Select" on the gowns you like.</span></div></li>
+   <li><div><b>Choose your styles (themes) and gowns</b><span>Scroll through every style (theme) with real photos from our shoots. Tap "Add to catalog" on the ones you want, and "Select" on the gowns you like.</span></div></li>
    <li><div><b>Add extras if you need them</b><span>Frame, reel or AI Artwork. Your total updates as you go.</span></div></li>
    <li><div><b>Pick a date and time, then tap "Checkout on WhatsApp"</b><span>Your selection comes to us on WhatsApp. Nothing is charged on the website.</span></div></li>
    <li><div><b>Pay ₹2,000 advance to confirm your date</b><span>We'll reply on WhatsApp or call you to confirm your slot and share how to pay the ₹2,000 advance. Your date is booked once the advance is paid; it's adjusted in your total.</span></div></li>
@@ -713,7 +713,7 @@ const all=[];
 const shot=(id,label,gown,k=0,n=0)=>{const i=all.push({id,label,gown,k,n})-1;return `<button class="shot" type="button" data-i="${i}" aria-label="View ${label} photo"><img src="${IMG}${id}.jpg" alt="${label} maternity portrait" loading="lazy" decoding="async"><span class="wm">© Pixels Dream</span></button>`};
 document.getElementById("styles").innerHTML=STYLES.map((s,k)=>`
 <section class="style" id="${s.id}">
- <div class="wrap"><header><div class="n">${s.tag} · ${s.img.length} photos</div><h2>${s.name}</h2><p>${s.d}</p>${s.id==="backlit"?`<span class="incl">2 backlit shots are free in every package</span>`:`<button class="addstyle" type="button" data-style="${s.id}" aria-pressed="false">${s.id==="ai"?`+ Add AI Artwork · ${inr(sp(s))}`:"+ Add this style (theme)"}</button><span class="incl">${s.id==="ai"?"Add-on to your package · 5 artworks":"Counts as 1 of your package styles"}</span>`}</header></div>
+ <div class="wrap"><header><div class="n">${s.tag} · ${s.img.length} photos</div><h2>${s.name}</h2><p>${s.d}</p>${s.id==="backlit"?`<span class="incl">2 backlit shots are free in every package</span>`:`<button class="addstyle" type="button" data-style="${s.id}" aria-pressed="false">${s.id==="ai"?`+ Add AI Artwork · ${inr(sp(s))}`:"+ Add to catalog"}</button><span class="incl">${s.id==="ai"?"Add-on to your package · 5 artworks":"Counts as 1 of your package styles"}</span>`}</header></div>
  <div class="strip">${s.img.map((id,k)=>shot(id,s.name,0,k,s.img.length)).join("")}</div>
  <div class="swipe">Swipe · tap to enlarge</div>
  ${s.extra?`<div class="wrap"><div class="extra">${s.extra}</div></div>`:""}
@@ -750,7 +750,7 @@ function render(){
  document.getElementById("perkNext").textContent=nxt;document.getElementById("perkNext").hidden=false;
  document.querySelectorAll("[data-perk]").forEach(el=>el.classList.toggle("on",nS===+el.dataset.perk));
  const mk=document.querySelector('[data-extra="makeup"]');if(mk){mk.querySelector(".pr").textContent=nS>=2?"Included":inr(2000);mk.classList.toggle("incd",nS>=2)}
- document.querySelectorAll("[data-style]").forEach(el=>{const on=cart.styles.has(el.dataset.style);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle")){const st=STYLES.find(x=>x.id===el.dataset.style);el.textContent=st.id==="ai"?(on?`✓ AI Artwork added · ${inr(sp(st))}`:`+ Add AI Artwork · ${inr(sp(st))}`):(on?"✓ Added":"+ Add this style (theme)")}});
+ document.querySelectorAll("[data-style]").forEach(el=>{const on=cart.styles.has(el.dataset.style);el.setAttribute("aria-pressed",on);if(el.classList.contains("addstyle")){const st=STYLES.find(x=>x.id===el.dataset.style);el.textContent=st.id==="ai"?(on?`✓ AI Artwork added · ${inr(sp(st))}`:`+ Add AI Artwork · ${inr(sp(st))}`):(on?"✓ Added to catalog":"+ Add to catalog")}});
  document.querySelectorAll("[data-extra]").forEach(el=>el.setAttribute("aria-pressed",el.dataset.extra==="makeup"&&nS>=2?true:cart.extras[el.dataset.extra]>0));
  document.getElementById("frameQty").textContent=cart.extras.frame;
  const gw=[...cart.gowns];
