@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Newborn Photoshoot in Electronic City, Bangalore | Packages from ₹6,999 | Pixels Dream</title>
 <meta name="description" content="Newborn photography for babies 5–28 days old in a warm, private studio in Electronic City, Bangalore. 4 packages from ₹6,999 with props, family shots and all raw photos. Book on WhatsApp.">
@@ -10,7 +11,7 @@
 <meta property="og:description" content="Gentle newborn photography for babies 5–28 days old. Packages from ₹6,999.">
 <meta property="og:image" content="https://www.pixelsdream.in/img/newborn/newborn-photoshoot-bangalore-01.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css?v=20261129a">
 <style>
 /* Layout: same family as the maternity page, retuned to soft sage. Hero portrait, setup galleries as swipeable square strips, prep checklist, priced packages. */
@@ -18,7 +19,7 @@
   --bg:#f6f0ed; --surface:#ffffff; --sunk:#ede4e0;
   --fg:#1e1118; --muted:#6e5d66; --line:rgba(43,21,36,.13);
   --accent:#6b2c55; --accent-ink:#ffffff; --glow:rgba(107,44,85,.08);
-  --wa:#1a9e55; --logo-fx:none;
+  --wa:#13773f; --logo-fx:none;
   --display:"Bodoni Moda",Didot,Georgia,serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Figtree",system-ui,sans-serif;
@@ -280,9 +281,11 @@ details[open] summary::after{transform:rotate(45deg)}
 ]}
 </script>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7';document.head.appendChild(s);}
+['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
+addEventListener('load',function(){setTimeout(load,4000);});})();
 gtag('js',new Date());gtag('config','G-1VE01CS8K7');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',p=location.pathname.replace(/^\/|\.html$/g,'')||'home',t=(a.textContent||'').trim().slice(0,60);
  if(a.id==='cGo')gtag('event','maternity_checkout',{page:p});

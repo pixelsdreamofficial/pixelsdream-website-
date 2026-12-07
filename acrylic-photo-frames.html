@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Acrylic Photo Frames in Bangalore | From ₹1,100 | Pixels Dream</title>
 <meta name="description" content="Order premium acrylic photo frames in Bangalore. 3mm and 5mm crystal-clear acrylic, 8×12 to 24×36 inches, wall studs included. Prices from ₹1,100. Studio pickup in Electronic City, Porter delivery in Bangalore or courier.">
@@ -10,7 +11,7 @@
 <meta property="og:description" content="Crystal-clear acrylic frames from ₹1,100. Choose size, upload your photo and order on WhatsApp.">
 <meta property="og:image" content="https://www.pixelsdream.in/img/family-cover-red.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600;700&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css?v=20261129a">
 <link rel="stylesheet" href="page.css?v=20261129a">
 <style>
@@ -228,9 +229,11 @@
 ]}
 </script>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7';document.head.appendChild(s);}
+['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
+addEventListener('load',function(){setTimeout(load,4000);});})();
 gtag('js',new Date());gtag('config','G-1VE01CS8K7');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',p=location.pathname.replace(/^\/|\.html$/g,'')||'home',t=(a.textContent||'').trim().slice(0,60);
  if(a.id==='cGo')gtag('event','maternity_checkout',{page:p});

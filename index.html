@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<link rel="icon" href="/favicon.ico" sizes="any"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pixels Dream Photography | Maternity, Newborn & Baby Photographer in Electronic City, Bangalore</title>
 <meta name="description" content="Maternity, newborn, baby and family photoshoots in a private, baby-safe studio in Electronic City, Bangalore. Rated 4.9 on Google by 269 families. Book on WhatsApp.">
@@ -15,8 +16,9 @@
 "sameAs":["https://www.instagram.com/pixelsdreams.in/","https://www.instagram.com/pixelsdream_kids/"]}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Figtree:wght@400;500;600&display=swap"></noscript>
 <link rel="stylesheet" href="styles.css?v=20261129a">
+<link rel="preload" as="image" href="img/home-hero-800.webp" imagesrcset="img/home-hero-800.webp 800w, img/home-hero-1400.webp 1400w" imagesizes="(min-width:900px) 50vw, 100vw" fetchpriority="high">
 <style>
 /* HERO: full-bleed cover with a slow crossfade and an oversized wordmark */
 .hero{position:relative;height:calc(100svh - 68px);min-height:560px;max-height:980px;overflow:hidden;color:#fff;background:var(--plum)}
@@ -131,13 +133,15 @@
 .visit-info .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:auto;padding-top:6px}
 .visit-info .acts a{padding:12px 20px;border-radius:999px;font-weight:600;font-size:15px;text-decoration:none}
 .visit-info .acts .dir{background:var(--plum);color:#fff}
-.visit-info .acts .wa{background:#1a9e55;color:#fff}
+.visit-info .acts .wa{background:#13773f;color:#fff}
 @media(max-width:860px){.visit .wrap{grid-template-columns:1fr}.visit-map{min-height:300px}.visit-map iframe{min-height:300px}}
 </style>
 <!-- Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7"></script>
 <script>
 window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+(function(){var done=false;function load(){if(done)return;done=true;var s=document.createElement('script');s.async=true;s.src='https://www.googletagmanager.com/gtag/js?id=G-1VE01CS8K7';document.head.appendChild(s);}
+['pointerdown','touchstart','keydown','scroll'].forEach(function(ev){addEventListener(ev,load,{once:true,passive:true});});
+addEventListener('load',function(){setTimeout(load,4000);});})();
 gtag('js',new Date());gtag('config','G-1VE01CS8K7');
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',p=location.pathname.replace(/^\/|\.html$/g,'')||'home',t=(a.textContent||'').trim().slice(0,60);
  if(a.id==='cGo')gtag('event','maternity_checkout',{page:p});
@@ -162,11 +166,11 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
 <main>
   <section class="hero">
     <div class="slides" aria-hidden="true">
-      <img class="on" src="img/home-hero.jpg" alt="" data-cap="Newborn|Sunshine setup" fetchpriority="high">
-      <img src="img/maternity/texture-2-1.jpg" alt="" data-cap="Maternity|Artistic Texture" loading="lazy">
-      <img src="img/baby/astronaut-2.jpg" alt="" data-cap="Baby shoots|Astronaut theme" loading="lazy">
-      <img src="img/family/red-2.jpg" alt="" data-cap="Family|Bold red backdrop" loading="lazy">
-      <img src="img/maternity/vogue-1-2.jpg" alt="" data-cap="Maternity|Studio Vogue" loading="lazy">
+      <img class="on" src="img/home-hero-800.webp" srcset="img/home-hero-800.webp 800w, img/home-hero-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="" data-cap="Newborn|Sunshine setup" fetchpriority="high">
+      <img src="img/maternity/texture-2-1-800.webp" srcset="img/maternity/texture-2-1-800.webp 800w, img/maternity/texture-2-1-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="" data-cap="Maternity|Artistic Texture" loading="lazy">
+      <img src="img/baby/astronaut-2-800.webp" srcset="img/baby/astronaut-2-800.webp 800w, img/baby/astronaut-2-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="" data-cap="Baby shoots|Astronaut theme" loading="lazy">
+      <img src="img/family/red-2-800.webp" srcset="img/family/red-2-800.webp 800w, img/family/red-2-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="" data-cap="Family|Bold red backdrop" loading="lazy">
+      <img src="img/maternity/vogue-1-2-800.webp" srcset="img/maternity/vogue-1-2-800.webp 800w, img/maternity/vogue-1-2-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="" data-cap="Maternity|Studio Vogue" loading="lazy">
     </div>
     <div class="hero-in"><div class="wrap">
       <div class="hero-top">
@@ -193,16 +197,16 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
     <h2 class="display">Choose your shoot</h2>
     <p class="lede">Every shoot is booked on WhatsApp. Pick one to see setups, themes and prices.</p>
     <div class="arches">
-      <a class="arch" href="maternity.html"><div class="arch-ph"><img src="img/maternity/texture-2-1.jpg" alt="Mother-to-be in a green gown on a painted backdrop" loading="lazy"></div><h3>Maternity</h3><p>Studio styles, gowns and backlit shots</p><span class="price">From ₹6,000</span></a>
-      <a class="arch" href="newborn.html"><div class="arch-ph"><img src="img/newborn-sunflower.jpg" alt="Newborn on a sunflower setup" loading="lazy"></div><h3>Newborn</h3><p>Best between 5 and 28 days old</p><span class="price">From ₹6,999</span></a>
-      <a class="arch" href="baby.html"><div class="arch-ph"><img src="img/baby/astronaut-2.jpg" alt="Baby in an astronaut costume" loading="lazy"></div><h3>Baby shoots</h3><p>19 themes, costumes and cake smash</p><span class="price">From ₹3,000</span></a>
-      <a class="arch" href="family.html"><div class="arch-ph"><img src="img/family-cover-red.jpg" alt="Family of three smiling on a red studio backdrop" loading="lazy"></div><h3>Family</h3><p>Studio and outdoor family portraits</p><span class="price">From ₹4,999</span></a>
-      <a class="arch" href="events.html"><div class="arch-ph"><img src="img/birthday/decor-1.jpg" alt="First birthday stage decor" loading="lazy"></div><h3>Events</h3><p>Birthdays, ceremonies, housewarmings</p><span class="price">From ₹6,999</span></a>
+      <a class="arch" href="maternity.html"><div class="arch-ph"><img src="img/maternity/texture-2-1-800.webp" srcset="img/maternity/texture-2-1-800.webp 800w, img/maternity/texture-2-1-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Mother-to-be in a green gown on a painted backdrop" loading="lazy"></div><h3>Maternity</h3><p>Studio styles, gowns and backlit shots</p><span class="price">From ₹6,000</span></a>
+      <a class="arch" href="newborn.html"><div class="arch-ph"><img src="img/newborn-sunflower-800.webp" srcset="img/newborn-sunflower-800.webp 800w, img/newborn-sunflower-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Newborn on a sunflower setup" loading="lazy"></div><h3>Newborn</h3><p>Best between 5 and 28 days old</p><span class="price">From ₹6,999</span></a>
+      <a class="arch" href="baby.html"><div class="arch-ph"><img src="img/baby/astronaut-2-800.webp" srcset="img/baby/astronaut-2-800.webp 800w, img/baby/astronaut-2-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Baby in an astronaut costume" loading="lazy"></div><h3>Baby shoots</h3><p>19 themes, costumes and cake smash</p><span class="price">From ₹3,000</span></a>
+      <a class="arch" href="family.html"><div class="arch-ph"><img src="img/family-cover-red-800.webp" srcset="img/family-cover-red-800.webp 800w, img/family-cover-red-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Family of three smiling on a red studio backdrop" loading="lazy"></div><h3>Family</h3><p>Studio and outdoor family portraits</p><span class="price">From ₹4,999</span></a>
+      <a class="arch" href="events.html"><div class="arch-ph"><img src="img/birthday/decor-1-800.webp" srcset="img/birthday/decor-1-800.webp 800w, img/birthday/decor-1-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="First birthday stage decor" loading="lazy"></div><h3>Events</h3><p>Birthdays, ceremonies, housewarmings</p><span class="price">From ₹6,999</span></a>
     </div>
   </div></section>
 
   <section class="studio"><div class="wrap">
-    <div class="studio-ph"><img src="img/studio-family.jpg" alt="Family of three in denim posing in the studio with their toddler" loading="lazy"></div>
+    <div class="studio-ph"><img src="img/studio-family-800.webp" srcset="img/studio-family-800.webp 800w, img/studio-family-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Family of three in denim posing in the studio with their toddler" loading="lazy"></div>
     <div>
       <h2 class="display">One family at a time</h2>
       <p class="lede">Your shoot has the whole studio to itself, so the baby sets the pace and nobody is rushed.</p>
@@ -220,15 +224,15 @@ document.addEventListener('submit',function(e){if(e.target.closest&&e.target.clo
       <a class="btn btn-ghost" style="color:var(--plum)" href="https://www.instagram.com/pixelsdreams.in/" target="_blank" rel="noopener">More on Instagram</a>
     </div>
     <div class="reel">
-      <img src="img/newborn-peacock.jpg" alt="Newborn with peacock feathers" loading="lazy">
-      <img src="img/twins.jpg" alt="Twin babies" loading="lazy">
-      <img src="img/newborn-moon.jpg" alt="Twins on a moon setup" loading="lazy">
-      <img src="img/silhouette.jpg" alt="Silhouette of parents with their newborn" loading="lazy">
-      <img src="img/newborn-bowl.jpg" alt="Newborn in a wooden bowl with flowers" loading="lazy">
-      <img src="img/baby-swing.jpg" alt="Baby on a swing" loading="lazy">
-      <img src="img/newborn-winter.jpg" alt="Newborn in a winter themed setup" loading="lazy">
-      <img src="img/newborn-red-heart.jpg" alt="Newborn in a red heart setup" loading="lazy">
-      <img src="img/newborn-bunny.jpg" alt="Sleeping newborn with a bunny toy" loading="lazy">
+      <img src="img/newborn-peacock-800.webp" srcset="img/newborn-peacock-800.webp 800w, img/newborn-peacock-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Newborn with peacock feathers" loading="lazy">
+      <img src="img/twins-800.webp" srcset="img/twins-800.webp 800w, img/twins-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Twin babies" loading="lazy">
+      <img src="img/newborn-moon-800.webp" srcset="img/newborn-moon-800.webp 800w, img/newborn-moon-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Twins on a moon setup" loading="lazy">
+      <img src="img/silhouette-800.webp" srcset="img/silhouette-800.webp 800w, img/silhouette-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Silhouette of parents with their newborn" loading="lazy">
+      <img src="img/newborn-bowl-800.webp" srcset="img/newborn-bowl-800.webp 800w, img/newborn-bowl-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Newborn in a wooden bowl with flowers" loading="lazy">
+      <img src="img/baby-swing-800.webp" srcset="img/baby-swing-800.webp 800w, img/baby-swing-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Baby on a swing" loading="lazy">
+      <img src="img/newborn-winter-800.webp" srcset="img/newborn-winter-800.webp 800w, img/newborn-winter-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Newborn in a winter themed setup" loading="lazy">
+      <img src="img/newborn-red-heart-800.webp" srcset="img/newborn-red-heart-800.webp 800w, img/newborn-red-heart-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Newborn in a red heart setup" loading="lazy">
+      <img src="img/newborn-bunny-800.webp" srcset="img/newborn-bunny-800.webp 800w, img/newborn-bunny-1400.webp 1400w" sizes="(min-width:900px) 50vw, 100vw" alt="Sleeping newborn with a bunny toy" loading="lazy">
     </div>
   </section>
 
