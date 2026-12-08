@@ -78,3 +78,40 @@
     });
   });
 })();
+
+/* Mobile side tabs: Call, WhatsApp, Instagram — black tabs on the right edge (phones only). */
+(function(){
+  if(document.querySelector('.side-tabs'))return;
+  var css=document.createElement('style');
+  css.textContent=
+  '.side-tabs{display:none}'+
+  '@media (max-width:760px){'+
+  '.side-tabs{display:flex;flex-direction:column;align-items:flex-end;gap:6px;position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:70}'+
+  '.side-tabs a{display:flex;align-items:center;gap:8px;height:48px;min-width:48px;padding:0 13px 0 14px;background:#111;color:#fff;border-radius:14px 0 0 14px;text-decoration:none;font:600 15px/1 system-ui,sans-serif;box-shadow:-3px 4px 14px rgba(0,0,0,.28);overflow:hidden}'+
+  '.side-tabs a:active{background:#333}'+
+  '.side-tabs svg{width:22px;height:22px;flex:none;fill:#fff}'+
+  '.side-tabs .lbl{max-width:0;opacity:0;white-space:nowrap;transition:max-width .35s ease,opacity .35s ease}'+
+  '.side-tabs a.show .lbl{max-width:90px;opacity:1}'+
+  '@media (prefers-reduced-motion:reduce){.side-tabs .lbl{transition:none}}'+
+  '}';
+  document.head.appendChild(css);
+  var I={
+   call:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg>',
+   wa:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.46-.72-1.69-.8s-.39-.12-.55.12-.63.8-.78.96-.29.19-.53.06a6.7 6.7 0 0 1-3.35-2.93c-.25-.43.25-.4.72-1.34a.45.45 0 0 0-.02-.43c-.06-.12-.55-1.33-.76-1.82s-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.3 2.7 2.7 0 0 0-.85 2.03 4.7 4.7 0 0 0 1 2.5 10.8 10.8 0 0 0 4.1 3.63c1.53.66 2.13.72 2.9.6a2.5 2.5 0 0 0 1.62-1.15 2 2 0 0 0 .14-1.15c-.06-.1-.22-.16-.47-.28z"/></svg>',
+   ig:'<svg viewBox="0 0 24 24" aria-hidden="true" style="fill:none;stroke:#fff;stroke-width:2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" style="fill:#fff;stroke:none"/></svg>'
+  };
+  var msg=encodeURIComponent("Hi Pixels Dream, I'd like to book a shoot.");
+  var box=document.createElement('nav');
+  box.className='side-tabs';box.setAttribute('aria-label','Contact us');
+  box.innerHTML=
+   '<a class="st-call" href="tel:+919035454533" aria-label="Call Pixels Dream">'+I.call+'<span class="lbl">Call Now</span></a>'+
+   '<a class="st-wa" href="https://wa.me/919035454533?text='+msg+'" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">'+I.wa+'<span class="lbl">WhatsApp</span></a>'+
+   '<a class="st-ig" href="https://www.instagram.com/pixelsdreams.in/" target="_blank" rel="noopener" aria-label="Pixels Dream on Instagram">'+I.ig+'<span class="lbl">Instagram</span></a>';
+  document.body.appendChild(box);
+  var call=box.querySelector('.st-call');
+  setTimeout(function(){call.classList.add('show');setTimeout(function(){call.classList.remove('show')},3500)},2500);
+  box.addEventListener('click',function(e){
+    var a=e.target.closest('a');if(!a||typeof gtag!=='function')return;
+    gtag('event','side_tab_click',{tab:a.className.replace('st-','').split(' ')[0]});
+  });
+})();
