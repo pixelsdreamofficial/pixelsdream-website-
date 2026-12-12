@@ -3,8 +3,8 @@ window.APP_CONFIG = {
   APP_NAME: 'Pixels Dream Job Tracker',
 
   // Supabase → Project Settings → API (or "Connect"): Project URL and the anon / publishable key
-  SUPABASE_URL: 'https://YOUR-PROJECT.supabase.co',
-  SUPABASE_ANON_KEY: 'YOUR-ANON-KEY',
+  SUPABASE_URL: 'https://aznbpcoaghokuogtercg.supabase.co',
+  SUPABASE_ANON_KEY: 'sb_publishable_z0n0T1GhSaNN4EfL8QT6JA_9_Gp_k8A',
 
   // Optional — Google Cloud OAuth client ID for Google Tasks sync. Leave '' to hide Google Tasks.
   GOOGLE_CLIENT_ID: '',
