@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Job Tracker</title>
+<title>Pixels Dream World</title>
 <meta name="description" content="A photo studio job tracker that follows every shoot from advance payment through backup, client selection, editing, album and delivery to final payment. Job cards are colour coded by status, grouped by shoot month and numbered with order IDs; each has stage tick boxes, comments, payments and WhatsApp reminder buttons.">
 <meta name="theme-color" content="#2b1524">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PD Jobs">
+<meta name="apple-mobile-web-app-title" content="PD World">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -393,7 +393,7 @@
 <body>
 <div class="gate" id="gate">
   <div class="gcard">
-    <div class="gbrand"><img src="icons/icon-192.png" alt=""><b id="gAppName">Job Tracker</b><small>for photo studios</small></div>
+    <div class="gbrand"><img src="icons/icon-192.png" alt=""><b id="gAppName">Pixels Dream World</b><small>Shoots · editing · albums · payments</small></div>
     <div id="gLogin">
       <h2 id="gTitle">Sign in</h2>
       <div class="sub" id="gSub">Welcome back. Sign in to see your studio's jobs.</div>
@@ -433,12 +433,12 @@
 </div>
 <div class="app" id="app">
 <aside class="side" aria-label="Sections">
-  <div class="logo"><b id="brandName">Studio</b><small id="brandSub">Job Tracker</small><i id="brandRole"></i></div>
+  <div class="logo"><b id="brandName">Studio</b><small id="brandSub">Pixels Dream World</small><i id="brandRole"></i></div>
   <nav class="nav" id="nav"><button type="button" data-nav="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Overview</span><span class="cnt" id="cnt-overview"></span></button><button type="button" data-nav="jobs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span>Jobs</span><span class="cnt" id="cnt-jobs"></span></button><button type="button" data-nav="board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="5" height="16" rx="1.5"/><rect x="10" y="4" width="5" height="11" rx="1.5"/><rect x="17" y="4" width="4" height="7" rx="1.5"/></svg><span>Board</span><span class="cnt" id="cnt-board"></span></button><button type="button" class="adminOnly" data-nav="payments"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg><span>Payments</span><span class="cnt" id="cnt-payments"></span></button><button type="button" data-nav="reminders"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 1 1 12 0c0 6 2.5 7.5 2.5 7.5h-17S6 15 6 9z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg><span>Reminders</span><span class="cnt" id="cnt-reminders"></span></button><button type="button" class="adminOnly" data-nav="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18.5 14.8c1.7.8 2.7 2.6 3 5.2"/></svg><span>Team</span><span class="cnt" id="cnt-team"></span></button></nav>
   <div class="side-foot"><b id="sfDate"></b><span id="sfLine"></span></div>
 </aside>
 <div class="page">
-  <div class="topbar"><div><b id="brandTop">Studio</b><small>Job Tracker</small></div><div style="display:flex;gap:8px"><button type="button" id="acctBtnTop" style="min-height:38px;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Account</button><button type="button" class="primary adminOnly" id="addBtnTop" style="min-height:38px">+ New job</button></div></div>
+  <div class="topbar"><div><b id="brandTop">Studio</b><small>World</small></div><div style="display:flex;gap:8px"><button type="button" id="acctBtnTop" style="min-height:38px;background:transparent;color:#fff;border-color:rgba(255,255,255,.3)">Account</button><button type="button" class="primary adminOnly" id="addBtnTop" style="min-height:38px">+ New job</button></div></div>
   <main>
   <div class="pagehead">
     <div><h1 id="pageTitle">Overview</h1><div class="sub" id="pageSub"></div></div>
@@ -1543,7 +1543,7 @@ function asstTools(links){
 // one round-trip to the studio's own assistant endpoint (assistant.php on the same website)
 async function aiRound(system, messages, tools, signal){
   const tok = await Backend.accessToken();
-  const r = await fetch((window.APP_CONFIG||{}).ASSISTANT_URL || 'assistant.php', {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + tok},
+  const r = await fetch(Backend.assistantUrl(), {method:'POST', signal, headers:{'Content-Type':'application/json', Authorization:'Bearer ' + tok, apikey:(window.APP_CONFIG||{}).SUPABASE_ANON_KEY},
     body: JSON.stringify({system, messages, tools: tools.map(t=>({name:t.name, description:t.description, input_schema:t.inputSchema||{type:'object', properties:{}}}))})});
   let d = null; try{ d = await r.json(); }catch(e){}
   if(!r.ok || !d || d.error) throw {code: r.status===401 ? 'auth' : r.status===429 ? 'rate_limited' : r.status===503 ? 'not_set_up' : 'upstream_error', message: d && d.error && (d.error.message || d.error)};
@@ -1551,7 +1551,7 @@ async function aiRound(system, messages, tools, signal){
 }
 async function askAsst(text, fromVoice){
   text = String(text||'').trim(); if(!text || asstBusy) return;
-  if(!aiOn){ bot('The assistant isn’t switched on for this studio yet. The owner adds a Claude API key on the website (see the setup guide).'); return; }
+  if(!aiOn){ bot('The assistant isn’t switched on for this studio yet. The owner adds a Claude API key in Supabase (see the setup guide).'); return; }
   $('#asstIn').value = ''; addMsg('me', text); $('#chips').hidden = true;
   asstTurns.push({role:'user', content:text}); if(asstTurns.length > 12) asstTurns = asstTurns.slice(-12);
   while(asstTurns.length && asstTurns[0].role!=='user') asstTurns.shift();
@@ -1584,7 +1584,7 @@ async function askAsst(text, fromVoice){
   }catch(e){
     asstTurns.pop();
     const c = e && e.code;
-    out.textContent = c==='not_set_up' ? 'The assistant isn’t switched on yet — the studio owner needs to add the Claude API key (see the setup guide).'
+    out.textContent = c==='not_set_up' ? 'The assistant isn’t switched on yet — the studio owner needs to add the Claude API key in Supabase (see the setup guide).'
       : c==='auth' ? 'Please sign in again, then ask once more.' : c==='rate_limited' ? 'Too many questions just now — try again in a minute.'
       : e && e.name==='AbortError' ? '(stopped)' : navigator.onLine===false ? 'You’re offline. Try again when you’re connected.' : 'Something went wrong. Please try again.';
   }finally{ asstBusy = false; msgs.scrollTop = msgs.scrollHeight; }
@@ -1952,10 +1952,10 @@ const studioName = () => (Backend.studio && Backend.studio.name) || (window.APP_
 const orderPrefix = () => (Backend.studio && Backend.studio.prefix) || 'PD';
 function applyStudio(){
   const n = studioName();
-  $('#brandName').textContent = n; $('#brandTop').textContent = n.replace(/\s+photography$/i,'');
+  const short = n.replace(/\s+photography$/i,''); $('#brandName').textContent = short; $('#brandTop').textContent = short; $('#brandSub').textContent = 'World';
   $('#brandRole').textContent = ({owner:'Owner', admin:'Admin', crew:'Crew'})[Backend.role] || '';
   myName = ((team.find(m=>m.me)||{}).name || '').split(/\s+/)[0];
-  document.title = n + ' – Job Tracker';
+  document.title = ((window.APP_CONFIG||{}).APP_NAME || 'Pixels Dream World');
   const hp = $('#helpPrefix'); if(hp) hp.textContent = orderPrefix();
   document.body.classList.toggle('crew', !Backend.isAdmin());
   $('#search').placeholder = Backend.isAdmin() ? 'Search order ID, client, phone, photographer…' : 'Search order ID, client…';
@@ -2028,7 +2028,7 @@ async function openStudio(st){
 }
 const startHash = location.hash; let recovering = /type=recovery|#reset/.test(startHash);
 async function init(){
-  $('#gAppName').textContent = (window.APP_CONFIG||{}).APP_NAME || 'Job Tracker';
+  $('#gAppName').textContent = (window.APP_CONFIG||{}).APP_NAME || 'Pixels Dream World';
   gate.setMode('in');
   try{ Backend.client(); }catch(e){
     gate.msg(e.code==='not_configured' ? 'Almost there' : "Can't connect", e.code==='not_configured' ? 'Add your Supabase address and key to config.js (see the setup guide), then reload this page.' : 'Check your internet connection and reload.');

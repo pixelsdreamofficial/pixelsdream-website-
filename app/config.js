@@ -1,6 +1,6 @@
 /* Studio Job Tracker — your settings. Fill these in once (see SETUP-GUIDE). */
 window.APP_CONFIG = {
-  APP_NAME: 'Pixels Dream Job Tracker',
+  APP_NAME: 'Pixels Dream World',
 
   // Supabase → Project Settings → API (or "Connect"): Project URL and the anon / publishable key
   SUPABASE_URL: 'https://aznbpcoaghokuogtercg.supabase.co',
@@ -9,6 +9,6 @@ window.APP_CONFIG = {
   // Optional — Google Cloud OAuth client ID for Google Tasks sync. Leave '' to hide Google Tasks.
   GOOGLE_CLIENT_ID: '',
 
-  // Optional — where the assistant lives (default: assistant.php next to this page)
+  // Optional — where the assistant lives (default: the 'assistant' function in your Supabase project)
   ASSISTANT_URL: ''
 };

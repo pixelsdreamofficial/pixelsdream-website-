@@ -119,9 +119,14 @@
   async function deleteReminder(id){ must(await client().from('reminders').delete().eq('studio_id', studio.id).eq('id', id)); }
 
   /* ---------- assistant ---------- */
+  const assistantUrl = () => cfg.ASSISTANT_URL || (cfg.SUPABASE_URL.replace(/\/$/,'') + '/functions/v1/assistant');
   async function accessToken(){ const {data} = await client().auth.getSession(); return data.session ? data.session.access_token : ''; }
   async function assistantReady(){
-    try{ const r = await fetch((cfg.ASSISTANT_URL || 'assistant.php') + '?ping=1', {cache:'no-store'}); if(!r.ok) return false; const d = await r.json(); return !!(d && d.ready); }catch(e){ return false; }
+    try{
+      const tok = await accessToken();
+      const r = await fetch(assistantUrl() + '?ping=1', {cache:'no-store', headers: {Authorization: 'Bearer ' + tok, apikey: cfg.SUPABASE_ANON_KEY}});
+      if(!r.ok) return false; const d = await r.json(); return !!(d && d.ready);
+    }catch(e){ return false; }
   }
 
   /* ---------- settings ---------- */
@@ -132,6 +137,6 @@
     PRIVATE, client, getSession, onAuth, signIn, signUp, resetPassword, setPassword, signOut,
     myStudios, createStudio, useStudio, renameStudio,
     get studio(){ return studio; }, get role(){ return role; }, get user(){ return session && session.user; }, isAdmin,
-    loadTeam, saveMember, deleteMember, loadJobs, saveJob, deleteJob, syncAssignees, loadReminders, saveReminder, deleteReminder, accessToken, assistantReady, watchJobs, getMeta, setMeta
+    loadTeam, saveMember, deleteMember, loadJobs, saveJob, deleteJob, syncAssignees, loadReminders, saveReminder, deleteReminder, accessToken, assistantReady, assistantUrl, watchJobs, getMeta, setMeta
   };
 })();
