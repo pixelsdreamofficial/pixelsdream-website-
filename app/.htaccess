@@ -1,0 +1,8 @@
+# keep the server-side key file private and pass the sign-in header through to PHP
+<Files "assistant-key.php">
+  Require all denied
+</Files>
+<Files "assistant-key.example.php">
+  Require all denied
+</Files>
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
