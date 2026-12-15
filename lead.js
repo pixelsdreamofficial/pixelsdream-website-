@@ -119,13 +119,13 @@
 /* Monthly offer. Change OFFER below each month. After `end` passes, the banner and
    crossed-out prices disappear by themselves. Package prices on the pages never change. */
 (function(){
-  var OFFER={
-    name:'New Year Offer',
-    pct:20,                                   // crossed-out price = price ÷ (1 - pct/100), rounded
-    end:'2026-12-31T23:59:59+05:30',
-    line:'Book before 31st December',
-    short:'31 Dec'
-  };
+  var OFFERS=[ // one after another; each shows only between its start and end
+    {name:'New Year Offer',pct:20,start:'2026-12-01T00:00:00+05:30',end:'2026-12-31T23:59:59+05:30',line:'Book before 31st December',short:'31 Dec'},
+    {name:'Pongal Offer',pct:20,start:'2027-01-01T00:00:00+05:30',end:'2027-01-15T23:59:59+05:30',line:'Book before 15th January',short:'15 Jan'}
+  ];
+  var now=Date.now(),OFFER=null;
+  for(var i=0;i<OFFERS.length;i++){if(now>=new Date(OFFERS[i].start).getTime()&&now<new Date(OFFERS[i].end).getTime()){OFFER=OFFERS[i];break;}}
+  if(!OFFER)return;
   var endT=new Date(OFFER.end).getTime();
   if(!(Date.now()<endT)||document.querySelector('.ofr-bar'))return;
 
