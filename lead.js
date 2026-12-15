@@ -122,9 +122,9 @@
   var OFFER={
     name:'New Year Offer',
     pct:20,                                   // crossed-out price = price ÷ (1 - pct/100), rounded
-    end:'2027-01-31T23:59:59+05:30',
-    line:'Book in December or January',
-    sub:'Pay your advance by 31 January · shoot date can be later'
+    end:'2026-12-31T23:59:59+05:30',
+    line:'Book before 31st December',
+    short:'31 Dec'
   };
   var endT=new Date(OFFER.end).getTime();
   if(!(Date.now()<endT)||document.querySelector('.ofr-bar'))return;
@@ -147,7 +147,7 @@
   var bar=document.createElement('a');
   bar.className='ofr-bar';bar.href='https://wa.me/919035454533?text='+msg;bar.target='_blank';bar.rel='noopener';
   bar.setAttribute('aria-label',OFFER.name+': '+OFFER.pct+'% off. '+OFFER.line+'. Tap to book on WhatsApp.');
-  var items=['🎉 '+OFFER.name+' is LIVE 🎉','⚡ '+OFFER.name.toUpperCase()+' — '+OFFER.pct+'% OFF on all shoots ⚡','✨ '+OFFER.line+' · pay advance by 31 Jan ✨','<b class="g ofr-cd"></b>'];
+  var items=['🎉 '+OFFER.name+' is LIVE 🎉','⚡ '+OFFER.name.toUpperCase()+' — '+OFFER.pct+'% OFF on all shoots ⚡','✨ '+OFFER.line+' · shoot date can be later ✨','<b class="g ofr-cd"></b>'];
   var one=items.map(function(x){return '<span>'+x+'</span>'}).join('');
   bar.innerHTML='<div class="ofr-run" aria-hidden="true">'+one+one+one+one+'</div>';
   document.body.insertBefore(bar,document.body.firstChild);
@@ -187,10 +187,10 @@
     });
     var fx=document.querySelector('.fixedp span');
     if(fx&&!fx.dataset.ofr){fx.dataset.ofr=1;
-      fx.innerHTML='<strong>✨ '+OFFER.name+': '+OFFER.pct+'% off every package.</strong> For bookings made in December and January (advance paid by 31 January). The offer price is final; no further discounts.';}
+      fx.innerHTML='<strong>✨ '+OFFER.name+': '+OFFER.pct+'% off every package.</strong> For bookings made before 31st December; your shoot date can be later. The offer price is final; no further discounts.';}
     document.querySelectorAll('.mpk, .ep-pk, #grid, .ladder, ul.menu, .pk').forEach(function(g){
       if(g.dataset.ofr)return;g.dataset.ofr=1;
-      var tag=document.createElement('div');tag.className='ofr-tag'+(g.classList.contains('ep-pk')?' c':'');tag.textContent='✨ '+OFFER.name+' prices · '+OFFER.pct+'% off · till 31 Jan';
+      var tag=document.createElement('div');tag.className='ofr-tag'+(g.classList.contains('ep-pk')?' c':'');tag.textContent='✨ '+OFFER.name+' prices · '+OFFER.pct+'% off · till '+OFFER.short;
       g.parentNode.insertBefore(tag,g);
     });
   }
