@@ -131,31 +131,28 @@
 
   var css=document.createElement('style');
   css.textContent=
-  '.ofr-bar{position:relative;display:block;overflow:hidden;background:linear-gradient(90deg,#2b1524,#4a2140 50%,#2b1524);color:#fff3dc;text-decoration:none;text-align:center;padding:9px 44px;font:600 14px/1.35 system-ui,sans-serif;letter-spacing:.01em}'+
-  '.ofr-bar:after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,215,140,.35) 50%,transparent 65%);transform:translateX(-100%);animation:ofrShine 3.2s ease-in-out infinite}'+
-  '.ofr-bar b{background:linear-gradient(90deg,#f6c46a,#fff0c8,#e2a94a);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}'+
-  '.ofr-bar .ofr-t{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:#f6c46a;color:#2b1524;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}'+
-  '.ofr-bar .ofr-s{position:absolute;color:#f6c46a;font-size:14px;animation:ofrTw 1.8s ease-in-out infinite}'+
-  '.ofr-bar .ofr-s.l{left:16px;top:9px}.ofr-bar .ofr-s.r{right:16px;top:9px;animation-delay:.9s}'+
-  '.ofr-bar small{display:block;font-weight:500;font-size:12px;opacity:.85;margin-top:2px}'+
-  '@keyframes ofrShine{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}'+
-  '@keyframes ofrTw{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}'+
+  '.ofr-bar{display:block;overflow:hidden;white-space:nowrap;background:#fbe9c6;border-bottom:1.5px solid #e2b15b;color:#3b1530;text-decoration:none;font:700 15px/1 system-ui,sans-serif;padding:11px 0}'+
+  '.ofr-run{display:inline-flex;animation:ofrRun 38s linear infinite}'+
+  '.ofr-bar:hover .ofr-run{animation-play-state:paused}'+
+  '.ofr-run span{padding:0 28px}.ofr-run .g{color:#a0332f}'+
+  '@keyframes ofrRun{from{transform:translateX(0)}to{transform:translateX(-50%)}}'+
   's.ofr-was{display:inline-block;margin-right:8px;font-size:18px;font-weight:500;color:#9a7f8f;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c0392b;vertical-align:middle}'+
   '.ofr-tag{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:999px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.02em;color:#2b1524;background:linear-gradient(90deg,#f6c46a,#ffe6a8,#f6c46a);background-size:200% 100%;animation:ofrTag 2.5s linear infinite}'+
   's.ofr-was.in{font-size:.6em;margin-right:6px}.mpc .pr s.ofr-was{font-size:24px}.ofr-tag.c{display:table;margin:0 auto 16px}'+
   '@keyframes ofrTag{to{background-position:-200% 0}}'+
-  '@media (prefers-reduced-motion:reduce){.ofr-bar:after,.ofr-bar .ofr-s,.ofr-tag{animation:none}}';
+  '@media (prefers-reduced-motion:reduce){.ofr-tag{animation:none}.ofr-run{animation:none}.ofr-bar{overflow-x:auto}}';
   document.head.appendChild(css);
 
   var msg=encodeURIComponent('Hi Pixels Dream! I want to book with the '+OFFER.name+' ('+OFFER.pct+'% off).');
   var bar=document.createElement('a');
   bar.className='ofr-bar';bar.href='https://wa.me/919035454533?text='+msg;bar.target='_blank';bar.rel='noopener';
-  bar.innerHTML='<span class="ofr-s l" aria-hidden="true">✦</span><b>✨ '+OFFER.name+': '+OFFER.pct+'% OFF</b> · '+OFFER.line+
-    ' <span class="ofr-t" id="ofrT"></span><small>'+OFFER.sub+'</small><span class="ofr-s r" aria-hidden="true">✦</span>';
+  bar.setAttribute('aria-label',OFFER.name+': '+OFFER.pct+'% off. '+OFFER.line+'. Tap to book on WhatsApp.');
+  var items=['🎉 '+OFFER.name+' is LIVE 🎉','⚡ '+OFFER.name.toUpperCase()+' — '+OFFER.pct+'% OFF on all shoots ⚡','✨ '+OFFER.line+' · pay advance by 31 Jan ✨','<b class="g ofr-cd"></b>'];
+  var one=items.map(function(x){return '<span>'+x+'</span>'}).join('');
+  bar.innerHTML='<div class="ofr-run" aria-hidden="true">'+one+one+one+one+'</div>';
   document.body.insertBefore(bar,document.body.firstChild);
-  var t=document.getElementById('ofrT');
   function tick(){var s=Math.max(0,endT-Date.now())/1000,d=Math.floor(s/86400),h=Math.floor(s%86400/3600),m=Math.floor(s%3600/60);
-    t.textContent='Ends in '+(d?d+'d ':'')+h+'h '+m+'m';}
+    var txt='⏳ Ends in '+(d?d+' days ':'')+h+' hrs '+m+' min';bar.querySelectorAll('.ofr-cd').forEach(function(e){e.textContent=txt});}
   tick();setInterval(tick,30000);
 
   function was(p){ // nice "before" price
