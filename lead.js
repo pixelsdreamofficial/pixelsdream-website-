@@ -142,7 +142,7 @@
   '@keyframes ofrTw{0%,100%{opacity:.3;transform:scale(.7) rotate(0)}50%{opacity:1;transform:scale(1.15) rotate(20deg)}}'+
   's.ofr-was{display:inline-block;margin-right:8px;font-size:18px;font-weight:500;color:#9a7f8f;text-decoration:line-through;text-decoration-thickness:2px;text-decoration-color:#c0392b;vertical-align:middle}'+
   '.ofr-tag{display:inline-block;margin:6px 0 2px;padding:4px 10px;border-radius:999px;font:700 12px/1.2 system-ui,sans-serif;letter-spacing:.02em;color:#2b1524;background:linear-gradient(90deg,#f6c46a,#ffe6a8,#f6c46a);background-size:200% 100%;animation:ofrTag 2.5s linear infinite}'+
-  '.mpc .pr s.ofr-was{font-size:24px}.ofr-tag.c{display:table;margin:0 auto 16px}'+
+  's.ofr-was.in{font-size:.6em;margin-right:6px}.mpc .pr s.ofr-was{font-size:24px}.ofr-tag.c{display:table;margin:0 auto 16px}'+
   '@keyframes ofrTag{to{background-position:-200% 0}}'+
   '@media (prefers-reduced-motion:reduce){.ofr-bar:after,.ofr-bar .ofr-s,.ofr-tag{animation:none}}';
   document.head.appendChild(css);
@@ -178,10 +178,20 @@
       var w=was(txt.nodeValue);if(!w)return;
       var s=document.createElement('s');s.className='ofr-was';s.textContent=w;el.insertBefore(s,txt);
     });
+    document.querySelectorAll('.ladder > div > b, ul.menu li > b, .pk .amt, .stat > b').forEach(function(el){
+      if(el.dataset.ofr)return;el.dataset.ofr=1;
+      var txt=el.firstChild;if(!txt||txt.nodeType!==3||!/₹\s?[0-9]/.test(txt.nodeValue))return;
+      var w=was(txt.nodeValue);if(!w)return;
+      var s=document.createElement('s');s.className='ofr-was in';s.textContent=w;el.insertBefore(s,txt);
+    });
+    document.querySelectorAll('.combo h3').forEach(function(h){
+      if(h.dataset.ofr)return;h.dataset.ofr=1;
+      h.innerHTML=h.innerHTML.replace(/₹([0-9,]+)/,function(m){return '<s class="ofr-was in">'+was(m)+'</s> '+m;});
+    });
     var fx=document.querySelector('.fixedp span');
     if(fx&&!fx.dataset.ofr){fx.dataset.ofr=1;
       fx.innerHTML='<strong>✨ '+OFFER.name+': '+OFFER.pct+'% off every package.</strong> For bookings made in December and January (advance paid by 31 January). The offer price is final; no further discounts.';}
-    document.querySelectorAll('.mpk, .ep-pk, #grid').forEach(function(g){
+    document.querySelectorAll('.mpk, .ep-pk, #grid, .ladder, ul.menu, .pk').forEach(function(g){
       if(g.dataset.ofr)return;g.dataset.ofr=1;
       var tag=document.createElement('div');tag.className='ofr-tag'+(g.classList.contains('ep-pk')?' c':'');tag.textContent='✨ '+OFFER.name+' prices · '+OFFER.pct+'% off · till 31 Jan';
       g.parentNode.insertBefore(tag,g);
