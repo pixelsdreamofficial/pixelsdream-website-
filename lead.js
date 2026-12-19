@@ -175,7 +175,7 @@
       var w=was(txt.nodeValue);if(!w)return;
       var s=document.createElement('s');s.className='ofr-was';s.textContent=w;el.insertBefore(s,txt);
     });
-    document.querySelectorAll('.ladder > div > b, ul.menu li > b, .pk .amt, .stat > b').forEach(function(el){
+    document.querySelectorAll('.ladder > div > b, ul.menu li > b, div.pk .amt, .stat > b').forEach(function(el){
       if(el.dataset.ofr)return;el.dataset.ofr=1;
       var txt=el.firstChild;if(!txt||txt.nodeType!==3||!/₹\s?[0-9]/.test(txt.nodeValue))return;
       var w=was(txt.nodeValue);if(!w)return;
@@ -188,7 +188,7 @@
     var fx=document.querySelector('.fixedp span');
     if(fx&&!fx.dataset.ofr){fx.dataset.ofr=1;
       fx.innerHTML='<strong>✨ '+OFFER.name+': '+OFFER.pct+'% off every package.</strong> For bookings made before 31st December; your shoot date can be later. The offer price is final; no further discounts.';}
-    document.querySelectorAll('.mpk, .ep-pk, #grid, .ladder, ul.menu, .pk').forEach(function(g){
+    document.querySelectorAll('.mpk, .ep-pk, #grid, .ladder, ul.menu, div.pk:not(.chip)').forEach(function(g){
       if(g.dataset.ofr)return;g.dataset.ofr=1;
       var tag=document.createElement('div');tag.className='ofr-tag'+(g.classList.contains('ep-pk')?' c':'');tag.textContent='✨ '+OFFER.name+' prices · '+OFFER.pct+'% off · till '+OFFER.short;
       g.parentNode.insertBefore(tag,g);
